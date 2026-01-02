@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rufino Morales</title>
+    <style>
+        @font-face {
+            font-family: "SF Pro Display";
+            font-style: normal;
+            font-weight: 400;
+            src: local("SF Pro Display"), local("San Francisco");
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        body {
+            background: #fff;
+            color: #1d1d1f;
+            font-family: "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 21px;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #name-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 60px 0 20px 0;
+            font-size: 82px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #1d1d1f;
+            min-height: 1em;
+            width: 100%;
+        }
+
+        .main-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .highlight-section {
+            width: 100vw;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 0;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            box-sizing: border-box;
+            transition: background 1.5s cubic-bezier(0.4,0,0.2,1);
+        }
+        
+        /* ADJUSTED BASE TEXT SIZE */
+        .main-static-blurb {
+            color: #86868b;
+            font-size: 28px; /* Bigger base size for readability */
+            font-weight: 400;
+            max-width: 900px;
+            margin: 0;
+            line-height: 1.5;
+            box-sizing: border-box;
+            background: none;
+            border-radius: 0;
+            text-shadow: none;
+            box-shadow: none;
+            text-align: center;
+            transition:
+                color 1.2s cubic-bezier(0.4,0,0.2,1),
+                font-size 0.4s cubic-bezier(0.4,0,0.2,1),
+                text-shadow 0.4s cubic-bezier(0.4,0,0.2,1),
+                transform 0.4s ease-out;
+            padding: 0;
+            opacity: 1;
+        }
+
+        /* ADJUSTED AUTO-HIGHLIGHT SIZE */
+        .highlighted .main-static-blurb {
+            background: #000;
+            color: #fff;
+            font-size: 32px; /* Subtle increase from base */
+            font-weight: 600;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            text-shadow: 0 0 13px #fff, 0 1px 2px rgba(0,0,0,0.14);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: neon-flicker 2.7s infinite;
+        }
+
+        /* SUBTLE HOVER INCREASE */
+        .highlight-section:hover .main-static-blurb {
+            font-size: 36px; /* Gentle bump from 32px */
+            transform: scale(1.01); /* Very slight scale */
+            text-shadow:
+                0 0 30px #fff,
+                0 0 10px #fff;
+            animation: none !important;
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        @keyframes neon-flicker {
+            0% { text-shadow: 0 0 13px #fff, 0 1px 2px rgba(0,0,0,0.12); opacity: 1; }
+            10% { text-shadow: 0 0 24px #fff, 0 1px 4px rgba(0,0,0,0.14); opacity: 0.78; }
+            20% { text-shadow: 0 0 10px #fff, 0 1px 8px rgba(0,0,0,0.14); opacity: 0.66; }
+            21% { text-shadow: 0 0 2px #fff, 0 1px 3px rgba(0,0,0,0.14); opacity: 0.3; }
+            25% { text-shadow: 0 0 60px #fff, 0 1px 2px rgba(0,0,0,0.12); opacity: 0.97; }
+            30% { text-shadow: 0 0 6px #fff, 0 1px 2px rgba(0,0,0,0.14); opacity: 0.6; }
+            31% { text-shadow: 0 0 38px #fff, 0 1px 12px rgba(0,0,0,0.16); opacity: 1; }
+            100% { text-shadow: 0 0 16px #fff, 0 1px 2px rgba(0,0,0,0.11); opacity: 1; }
+        }
+
+        #typewriter-text {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1d1d1f;
+            min-height: 100px;
+            max-width: 90vw;
+            margin: 44px 24px 48px 24px;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 16px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: color 0.3s;
+        }
+        .cursor {
+            border-right: 4px solid #0071e3;
+            animation: blink 0.7s infinite;
+            margin-left: 5px;
+            height: 1.2em;
+            display: inline-block;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .hero-btn {
+            display: inline-block;
+            font-size: 21px;
+            font-weight: 600;
+            background: #0071e3;
+            color: #fff;
+            border: none;
+            border-radius: 980px;
+            padding: 14px 56px;
+            margin: 20px 0 40px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-wrapper {
+            width: 100vw;
+            height: 80vh;
+            overflow: hidden;
+            position: relative;
+            background: #fafafc;
+        }
+        .carousel {
+            display: flex;
+            width: 600vw;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+        .carousel-image {
+            width: 100vw;
+            height: 80vh;
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            background: #f2f4f8;
+            margin: 0;
+        }
+        .custom-cover {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .carousel-label {
+            position: relative;
+            z-index: 2;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            width: 100%;
+            padding: 30px 0;
+            font-size: 28px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            box-sizing: border-box;
+        }
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            gap: 12px;
+        }
+        .carousel-indicator-dot {
+            width: 10px;
+            height: 10px;
+            background: #d2d2d7;
+            border-radius: 50%;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        .carousel-indicator-dot.active { background: #0071e3; }
+
+        .footer-section {
+            width: 100%;
+            background: #f5f5f7;
+            padding: 80px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            margin-top: 60px;
+        }
+        .footer-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+        }
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .activity-card {
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 24px;
+            color: #1d1d1f;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 600px) {
+            .footer-title { font-size: 28px; }
+            .activity-card { font-size: 18px; padding: 30px 10px; }
+            #name-container { font-size: 48px; margin: 40px 0 10px 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="main-section">
+            <div id="name-container">RUFINO MORALES</div>
+            <div class="highlight-section" id="mainHighlight">
+                <p class="main-static-blurb" id="mainBlurb">
+                    I view AI as a craft requiring mastery. I am committed to disciplined building, sharp thinking, and collaborating with those who approach technology with genuine intent.
+                </p>
+            </div>
+            <div id="typewriter-text" aria-live="polite"></div>
+            <button class="hero-btn" id="skillCarouselButton">Technical Skills Learned</button>
+            <div class="carousel-wrapper">
+                <div class="carousel" id="skillCarousel">
+                    <div class="carousel-image"><img src="prompts-skill.jpeg" class="custom-cover" alt="How to write stronger prompts"/><div class="carousel-label">How to write stronger prompts</div></div>
+                    <div class="carousel-image"><img src="second-skill.jpeg" class="custom-cover" alt="Work inside modern IDEs"/><div class="carousel-label">Work inside modern IDEs</div></div>
+                    <div class="carousel-image"><img src="third-skill.jpeg" class="custom-cover" alt="Use AI code assistants effectively"/><div class="carousel-label">Use AI code assistants effectively</div></div>
+                    <div class="carousel-image"><img src="fourth-skill.jpeg" class="custom-cover" alt="Maintain clean coding practices"/><div class="carousel-label">Maintain clean coding practices</div></div>
+                    <div class="carousel-image"><img src="fifth-skill.jpeg" class="custom-cover" alt="Manage projects with GitHub"/><div class="carousel-label">Manage projects with GitHub</div></div>
+                    <div class="carousel-image"><img src="sixth-skill.jpeg" class="custom-cover" alt="Deploy working applications"/><div class="carousel-label">Deploy working applications</div></div>
+                </div>
+            </div>
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+        </section>
+    </div>
+
+    <footer class="footer-section">
+        <h2 class="footer-title">When I’m away from the screen, I’m...</h2>
+        <div class="activity-grid">
+            <div class="activity-card">Reading a book</div>
+            <div class="activity-card">Cooking</div>
+            <div class="activity-card">Running</div>
+            <div class="activity-card">Swimming</div>
+        </div>
+    </footer>
+
+    <script>
+        // Typewriter Effect
+        (function() {
+            const textElement = document.getElementById('typewriter-text');
+            const sentences = [
+                "Observant by nature, I listen first and lead with clarity when it matters. 🦁",
+                "Focused on substance over hype; I prioritize depth in everything I build. ⚓",
+                "Driven by curiosity and a desire to solve complex, meaningful problems. 🔭",
+                "Committed to growth through discipline and quiet mastery. 🚀"
+            ];
+            let sentenceIndex = 0;
+            let charIndex = 0;
+            let typingTimeout = null;
+            let pendingClearTimeout = null;
+            let inType = false;
+
+            function typeSentence(idx) {
+                inType = true;
+                sentenceIndex = idx;
+                charIndex = 0;
+                step();
+            }
+
+            function step() {
+                if (!inType) return;
+                const sentence = sentences[sentenceIndex];
+                if (charIndex <= sentence.length) {
+                    textElement.innerHTML = sentence.substring(0, charIndex) + '<span class="cursor"></span>';
+                    charIndex++;
+                    typingTimeout = setTimeout(step, 35);
+                } else {
+                    inType = false;
+                    typingTimeout = setTimeout(() => {
+                        textElement.innerHTML = '<span style="opacity:0;">' + sentences[sentenceIndex].replace(/[^ ]/g, ' ') + '</span>';
+                        pendingClearTimeout = setTimeout(() => {
+                            charIndex = 0;
+                            sentenceIndex = (sentenceIndex + 1) % sentences.length;
+                            typeSentence(sentenceIndex);
+                        }, 200);
+                    }, 3000);
+                }
+            }
+
+            function resetTypewriter() {
+                clearTimeout(typingTimeout);
+                clearTimeout(pendingClearTimeout);
+                inType = false;
+                sentenceIndex = 0;
+                charIndex = 0;
+                textElement.innerHTML = '<span style="opacity:0;">' + sentences[0].replace(/[^ ]/g, ' ') + '</span>';
+                setTimeout(() => { typeSentence(0); }, 200);
+            }
+
+            window.resetTypewriter = resetTypewriter;
+            typeSentence(0);
+        })();
+
+        // Carousel logic
+        (function() {
+            const carousel = document.getElementById('skillCarousel');
+            const images = Array.from(carousel.getElementsByClassName('carousel-image'));
+            const indicatorContainer = document.getElementById('carouselIndicators');
+            let currentIndex = 0;
+            let interval = null;
+
+            function updateCarousel() {
+                const width = window.innerWidth;
+                carousel.style.transform = `translateX(-${currentIndex * width}px)`;
+                indicatorContainer.innerHTML = '';
+                images.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'carousel-indicator-dot' + (i === currentIndex ? ' active' : '');
+                    dot.onclick = () => { currentIndex = i; updateCarousel(); startAuto(); };
+                    indicatorContainer.appendChild(dot);
+                });
+            }
+
+            function nextSlide() { currentIndex = (currentIndex + 1) % images.length; updateCarousel(); }
+            function startAuto() { clearInterval(interval); interval = setInterval(nextSlide, 5000); }
+
+            document.getElementById('skillCarouselButton').addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateCarousel();
+                startAuto();
+            });
+
+            window.addEventListener('resize', updateCarousel);
+            window.resetCarousel = function() {
+                clearInterval(interval);
+                currentIndex = 0;
+                updateCarousel();
+                startAuto();
+            };
+
+            updateCarousel();
+            startAuto();
+        })();
+
+        window.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                var highlight = document.getElementById('mainHighlight');
+                if(highlight) highlight.classList.add('highlighted');
+            }, 1500);
+
+            const highlightSection = document.getElementById('mainHighlight');
+            if (highlightSection) {
+                highlightSection.addEventListener('mouseleave', function() {
+                    if (window.resetTypewriter) window.resetTypewriter();
+                    if (window.resetCarousel) window.resetCarousel();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
